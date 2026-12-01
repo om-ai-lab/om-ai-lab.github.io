@@ -88,24 +88,24 @@
 
         <h2>4. ODinW35 跨图视觉提示检测评测</h2>
         <p>ODinW（Object Detection in the Wild）用于评估目标检测模型的跨领域泛化能力。ODinW35 覆盖 35 个检测任务，包含航拍、水下、医学显微和交通等不同场景。我们在这一基准上评估 RT-ICL，考察模型在不进行任务专用微调的情况下，能否利用独立参考图中的区域级正样例，在不同领域的待测图中定位对应目标。</p>
-        <p>我们在 ODinW35 上评测 VLX-Seek 1.6 的 0.6B、3B 两个规格，并与 Qwen3.5-9B、Qwen3.8-27B 和 Qwen3.8-Max 比较。两种视觉提示设置分别为：</p>
+        <p>我们在 ODinW35 上评测 VLX-Seek 1.6 的 0.6B、3B 两个规格，并与 Qwen3.5-9B、Qwen3.8-27B、Qwen3.8-Max 和 Gemma4-31B-IT 比较。两种视觉提示设置分别为：</p>
         <ul>
             <li><strong>Visual-G 16：</strong>每类最多 16 张参考图及相应目标区域样例，不提供真实类别名称。</li>
             <li><strong>Text+Visual-G 16：</strong>使用相同视觉参考，同时提供真实类别名称。</li>
         </ul>
         <p>参考图取自各任务对应的训练集，按类别构建参考集：每个类别选取最多 16 张包含该类目标的图像，并使用其中该类别的标注框指定视觉正样例。参考图与待测图分离；训练集中的图像及区域标注仅作为推理时的上下文参考，不用于本次评测的任务专用微调或参数更新。</p>
         <div class="image-container">
-            <img src="images/vlx-seek1.6/odinw35-results.png" alt="ODinW35 跨图视觉提示完整评测结果">
+            <img src="images/vlx-seek1.6/odinw35-results-261201.png" alt="ODinW35 跨图视觉提示完整评测结果">
             <p>表 1：ODinW35 完整评测结果。分数按 0–100 标度报告，越高越好。</p>
         </div>
-        <p>在已有结果中，3B 模型在两种设定下均取得最高分，相对 Qwen3.8-Max 分别高 1.30 和 0.79 个点。与同规格模型自身的文本检测相比，视觉参考在两个模型规格上均带来超过 7 个点的提升。</p>
+        <p>在已有结果中，3B 模型在两种设定下均取得最高分，相对 Qwen3.8-Max 分别高 1.30 和 0.79 个点，相对 Gemma4-31B-IT 分别高 10.09 和 10.36 个点。与同规格模型自身的文本检测相比，视觉参考在两个模型规格上均带来超过 7 个点的提升。</p>
         <p>Visual-G 16 直接通过参考图中的区域样例提供目标外观与标注范围，不使用文本标签，因此能够减少对标签字面含义和既有语义联想的依赖。逐任务结果也体现了这一点：3B 模型在 AmericanSignLanguageLetters 上的 F1mIoU 从 Text-only 的 6.11 提升至 Visual-G 16 的 71.94，在 DroneControl 上从 1.21 提升至 57.55。</p>
         <p><strong>评测指标和设定：</strong>当前评估方式对测试图中的 GT 类别分别进行检测，再合并各类别结果进行图像级评分。每个 IoU 阈值下先对图像的 precision、recall 分别取平均，再计算 F1；平均 0.50–0.95 共 10 个阈值的 F1 后得到每个任务的 F1mIoU，最后对 35 个任务等权平均。</p>
         <div class="image-container">
-            <img src="images/vlx-seek1.6/token-efficiency.png" alt="ODinW35 Visual-G 16 准确率与输入 token 效率对比">
+            <img src="images/vlx-seek1.6/token-efficiency-261201.png" alt="ODinW35 Visual-G 16 准确率与输入 token 效率对比">
             <p>图 4-1：ODinW35 Visual-G 16 评估中的准确率—输入 token 效率对比。横轴为累计输入 token，点大小表示模型规模，纵轴为 Mean F1mIoU。</p>
         </div>
-        <p>在 ODinW35 的 Visual-G 16 评估中，VLX-Seek 1.6 3B 仅使用 30.11M 个累计输入 token，而对照模型均使用约 361.95M 个 token，输入量减少 91.68%。同时，VLX-Seek 1.6 取得 43.80 的 Mean F1mIoU，高于参数规模远大的 Qwen3.8-Max（42.50），形成更好的准确率—token 效率折中。</p>
+        <p>在 ODinW35 的 Visual-G 16 评估中，VLX-Seek 1.6 3B 仅使用 30.11M 个累计输入 token，较三款 Qwen 对照模型（约 361.95M）和 Gemma4-31B-IT（144.55M）的输入量分别减少 91.68% 和 79.17%。同时，VLX-Seek 1.6 取得 43.80 的 Mean F1mIoU，高于参数规模远大的 Qwen3.8-Max（42.50），也高于 Gemma4-31B-IT（33.71），形成更好的准确率—token 效率折中。</p>
 
         <h2>5. 分析实验：样例数量与文本—视觉互补性</h2>
         <h3>5.1 参考集扩展带来的检测增益</h3>

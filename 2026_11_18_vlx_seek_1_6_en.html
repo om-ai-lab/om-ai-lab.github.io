@@ -88,24 +88,24 @@
 
         <h2>4. ODinW35 Cross-Image Visual-Prompt Evaluation</h2>
         <p>ODinW (Object Detection in the Wild) evaluates cross-domain generalization for object detection. ODinW35 covers 35 detection tasks across aerial, underwater, medical microscopy, traffic, and other domains. We use it to test whether RT-ICL can use positive region exemplars from independent reference images to locate the corresponding targets in test images from different domains without task-specific fine-tuning.</p>
-        <p>We evaluate the 0.6B and 3B versions of VLX-Seek 1.6 on ODinW35 and compare them with Qwen3.5-9B, Qwen3.8-27B, and Qwen3.8-Max. We use two visual-prompt settings:</p>
+        <p>We evaluate the 0.6B and 3B versions of VLX-Seek 1.6 on ODinW35 and compare them with Qwen3.5-9B, Qwen3.8-27B, Qwen3.8-Max, and Gemma4-31B-IT. We use two visual-prompt settings:</p>
         <ul>
             <li><strong>Visual-G 16:</strong> Up to 16 reference images and corresponding target regions per class, without the ground-truth class name.</li>
             <li><strong>Text+Visual-G 16:</strong> The same visual references together with the ground-truth class name.</li>
         </ul>
         <p>Reference images are taken from each task's training set to build per-class reference sets. Up to 16 images containing the class are selected, and the class annotation boxes identify positive visual exemplars. Reference and test images are separated. Training images and region annotations are used only as inference-time context and are not used for task-specific fine-tuning or parameter updates.</p>
         <div class="image-container">
-            <img src="images/vlx-seek1.6/odinw35-results.png" alt="Complete ODinW35 cross-image visual-prompt evaluation results">
+            <img src="images/vlx-seek1.6/odinw35-results-261201.png" alt="Complete ODinW35 cross-image visual-prompt evaluation results">
             <p>Table 1: Complete ODinW35 evaluation. Scores are reported on a 0–100 scale; higher is better.</p>
         </div>
-        <p>The 3B model obtains the best score in both settings, exceeding Qwen3.8-Max by 1.30 and 0.79 points, respectively. Compared with text-only detection by the same model sizes, visual references improve the score by more than 7 points for both models.</p>
+        <p>The 3B model obtains the best score in both settings, exceeding Qwen3.8-Max by 1.30 and 0.79 points, respectively, and Gemma4-31B-IT by 10.09 and 10.36 points, respectively. Compared with text-only detection by the same model sizes, visual references improve the score by more than 7 points for both models.</p>
         <p>Visual-G 16 defines target appearance and annotation scope directly through regions in reference images, without class-name text. This reduces dependence on the literal meaning of a label or on prior semantic associations. The per-task results reflect this effect: on AmericanSignLanguageLetters, the 3B model improves from 6.11 with Text-only to 71.94 with Visual-G 16; on DroneControl, it improves from 1.21 to 57.55.</p>
         <p><strong>Metric and setup:</strong> The evaluation detects each ground-truth class in a test image and then merges class-level results for image-level scoring. At each IoU threshold, image-level precision and recall are averaged before computing F1. Averaging F1 across the ten thresholds from 0.50 to 0.95 gives each task's F1mIoU, and the final score is the unweighted mean over 35 tasks.</p>
         <div class="image-container">
-            <img src="images/vlx-seek1.6/token-efficiency.png" alt="Accuracy and input-token efficiency on ODinW35 Visual-G 16">
+            <img src="images/vlx-seek1.6/token-efficiency-261201.png" alt="Accuracy and input-token efficiency on ODinW35 Visual-G 16">
             <p>Figure 4-1: Accuracy versus cumulative input-token efficiency on ODinW35 Visual-G 16. The x-axis is cumulative input tokens, point size indicates model scale, and the y-axis is Mean F1mIoU.</p>
         </div>
-        <p>On ODinW35 Visual-G 16, VLX-Seek 1.6-3B uses only 30.11M cumulative input tokens, while the comparison models use about 361.95M tokens, reducing input by 91.68%. It reaches a Mean F1mIoU of 43.80, above the much larger Qwen3.8-Max at 42.50, giving a stronger accuracy-to-token trade-off.</p>
+        <p>On ODinW35 Visual-G 16, VLX-Seek 1.6-3B uses only 30.11M cumulative input tokens, 91.68% fewer than the three Qwen baselines (about 361.95M each) and 79.17% fewer than Gemma4-31B-IT (144.55M). It reaches a Mean F1mIoU of 43.80, above the much larger Qwen3.8-Max at 42.50 and Gemma4-31B-IT at 33.71, giving a stronger accuracy-to-token trade-off.</p>
 
         <h2>5. Analysis: Number of Exemplars and Text-Visual Complementarity</h2>
         <h3>5.1 Detection Gains from Expanding the Reference Set</h3>
