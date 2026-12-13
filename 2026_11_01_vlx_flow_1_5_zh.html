@@ -81,7 +81,7 @@
         <h2>3. 评测表现：公开基准对照</h2>
         <p>我们在三条公开的流式视频基准上检验 VLX-Flow 1.5：<strong><a href="https://streamingbench.github.io/">StreamingBench</a></strong> 考察模型对实时到达画面的理解，其 Real-Time Visual 任务部分覆盖物体识别、因果推理、计数等十类任务；<strong><a href="https://joeleelyf.github.io/OVO-Bench/">OVO-Bench</a></strong> 从回溯（回忆已看到的画面）、实时（理解正在发生的画面）、前看（指令给定后等待目标在后续画面中出现、证据充分后及时作答）三个时间视角考察在线视频理解；<strong><a href="https://github.com/om-ai-lab/trace-bench">TraceBench</a></strong> 专门考察流式交互行为，覆盖实时问答与常驻指令下的主动响应，同时记录延迟、token 消耗、完成率等性能指标。以下对照模型的分数汇总自各基准的官方榜单与论文。其中 StreamingBench 和 OVO-Bench 采用和官方对齐的流式方式测评，对齐测评中，VLX-Flow 1.5 的问答模式为每道题平均查看 64 帧。</p>
 
-        <p>表 1. StreamingBench Real-Time Visual：整体与逐任务。任务列：OP=物体识别、CR=因果推理、CS=片段总结、ATP=属性识别、EU=事件理解、TR=画面文字理解、PR=前瞻推理、SU=空间理解、ACP=动作识别、CT=计数。</p>
+        <p>表 1. StreamingBench Real-Time Visual：整体与逐任务。任务列：OP=物体识别、CR=因果推理、CS=片段总结、ATP=属性识别、EU=事件理解、TR=画面文字理解、PR=前瞻推理、SU=空间理解、ACP=动作识别、CT=计数。“—”表示暂无可核实的分项成绩。MOSS-VL-Realtime 的总分见<a href="https://arxiv.org/html/2608.15045v1#S6.T6">《MOSS-VL 技术报告》表 6</a>。</p>
         <table>
             <thead>
                 <tr><th>Model</th><th>Overall</th><th>OP</th><th>CR</th><th>CS</th><th>ATP</th><th>EU</th><th>TR</th><th>PR</th><th>SU</th><th>ACP</th><th>CT</th></tr>
@@ -89,7 +89,7 @@
             <tbody>
                 <tr><td><strong>VLX-Flow 1.5</strong></td><td><strong>85.00</strong></td><td><strong>91.83</strong></td><td>86.72</td><td>92.11</td><td><strong>91.18</strong></td><td><strong>85.71</strong></td><td><strong>94.70</strong></td><td>83.33</td><td><strong>76.83</strong></td><td><strong>82.44</strong></td><td>48.70</td></tr>
                 <tr><td>AURA</td><td>83.20</td><td>87.5</td><td>84.4</td><td><strong>93.4</strong></td><td>89.5</td><td>83.2</td><td>87.9</td><td><strong>86.1</strong></td><td>76.4</td><td>82.4</td><td>47.7</td></tr>
-                <tr><td>MOSS-VL-Realtime</td><td>82.90</td><td>86.6</td><td>81.8</td><td>87.9</td><td>87.5</td><td>84.7</td><td>82.4</td><td>83.3</td><td>75.3</td><td>80.6</td><td>52.1</td></tr>
+                <tr><td>MOSS-VL-Realtime</td><td>82.90</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
                 <tr><td>MiniCPM-o 2.6</td><td>79.88</td><td>85.01</td><td>85.94</td><td>89.91</td><td>85.95</td><td>80.12</td><td>86.60</td><td>76.85</td><td>74.80</td><td>74.79</td><td>46.11</td></tr>
                 <tr><td>MiniCPM-o 4.5</td><td>78.20</td><td>80.9</td><td><strong>88.3</strong></td><td>82.0</td><td>85.0</td><td>78.9</td><td>85.4</td><td>78.7</td><td>67.1</td><td>75.6</td><td>56.0</td></tr>
                 <tr><td>Gemini 1.5 Pro</td><td>77.39</td><td>83.43</td><td>77.94</td><td>89.24</td><td>81.65</td><td>79.17</td><td>83.92</td><td>83.93</td><td>60.32</td><td>74.87</td><td>49.22</td></tr>
@@ -112,7 +112,7 @@
                 <tr><td>VideoLLaMA 2</td><td>52.58</td><td>59.95</td><td>60.16</td><td>62.97</td><td>60.46</td><td>54.66</td><td>46.11</td><td>41.67</td><td>46.75</td><td>48.16</td><td>34.72</td></tr>
             </tbody>
         </table>
-        <p>在该榜单中，VLX-Flow 1.5 得到 85.00，比 AURA（83.20）与 MOSS-VL-Realtime（82.90）分别高出约 1.8 与 2.1 个百分点，比 MiniCPM-o 2.6（79.88）高约 5.1 个百分点。逐任务上，VLX-Flow 1.5 在 OP 物体识别、ATP 属性识别、EU 事件理解、TR 画面文字理解等任务上表现最好，ACP 动作识别、CR 因果推理、CS 片段总结、SU 空间理解同样位居前列；相对弱项为 CT 计数，可能与流式推理方式有关，后续会持续优化。</p>
+        <p>在该榜单中，VLX-Flow 1.5 得到 85.00，比 AURA（83.20）与 MOSS-VL-Realtime（82.90）分别高出约 1.8 与 2.1 个百分点，比 MiniCPM-o 2.6（79.88）高约 5.1 个百分点。就表中列出的分项而言，VLX-Flow 1.5 在 OP 物体识别、ATP 属性识别、EU 事件理解、TR 画面文字理解等任务上表现最好，ACP 动作识别、CR 因果推理、CS 片段总结、SU 空间理解同样位居前列。相对弱项为 CT 计数，可能与流式推理方式有关，后续会持续优化。</p>
 
         <p>表 2. OVO-Bench（%）：三组与 Overall。BT=回溯、RTVP=实时、FAR=前看，All 为三组宏平均。</p>
         <table>
